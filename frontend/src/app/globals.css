@@ -22,5 +22,21 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Chart roles (validated reference palette, slots 1-2), light + dark steps. */
+:root {
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --chart-grid: #e4e4e7;
+  --chart-text: #666666;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --chart-grid: #27272a;
+    --chart-text: #9c9c9c;
+  }
 }

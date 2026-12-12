@@ -1,0 +1,18 @@
+# Runtime dependencies (pinned). Install: pip install -r requirements.txt
+fastapi==0.162.5
+starlette==1.7.0
+uvicorn[standard]==0.40.0
+pydantic==2.12.5
+pydantic-settings==2.15.0
+python-dotenv==1.2.4
+SQLAlchemy==2.0.46
+alembic==1.18.3
+psycopg2-binary==2.9.11
+PyJWT==2.15.1
+cryptography==51.0.1
+celery==5.7.0
+redis==6.4.0
+pandas==2.3.3
+numpy==2.2.6
+scikit-learn==1.7.2
+joblib==1.6.0
