@@ -1,19 +1,36 @@
+# Local development services. Secrets come from ./.env (copy .env.example).
+# Ports are bound to 127.0.0.1 so they are not exposed to your network.
 services:
   postgres:
     image: postgres:15
     environment:
-      POSTGRES_USER: veristack
-      POSTGRES_PASSWORD: veristack
-      POSTGRES_DB: veristack
+      POSTGRES_USER: ${POSTGRES_USER:-veristack}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-veristack}
+      FEATURE_READER_PASSWORD: ${FEATURE_READER_PASSWORD:?Set FEATURE_READER_PASSWORD in .env}
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
   redis:
     image: redis:7
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}"]
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$${REDIS_PASSWORD}\" ping | grep PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
 
 volumes:
   pgdata:

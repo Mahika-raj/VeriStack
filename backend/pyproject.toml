@@ -1,0 +1,32 @@
+[project]
+name = "veristack-backend"
+version = "0.2.0"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+addopts = "-p no:logging"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["alembic/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "S", "UP"]
+ignore = [
+  "B008",  # FastAPI Depends() in defaults
+  "S608",  # feature SQL is validated + sandboxed in app/sql_safety.py
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106", "S603", "E501"]
+"app/seed.py" = ["S311"]  # synthetic demo data, not crypto
+
+[tool.mypy]
+python_version = "3.10"
+plugins = ["pydantic.mypy"]
+ignore_missing_imports = true
+exclude = ["alembic/", "tests/"]
